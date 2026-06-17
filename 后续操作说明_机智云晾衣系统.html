@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机智云晾衣系统后续操作说明</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#64748b;
+      --line:#d9e3f0;
+      --brand:#155eef;
+      --green:#0f9d58;
+      --warn:#b45309;
+      --danger:#b42318;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(21,94,239,.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(15,157,88,.08), transparent 28%),
+        var(--bg);
+      line-height:1.75;
+    }
+    .page{
+      max-width:1080px;
+      margin:0 auto;
+      padding:32px 18px 48px;
+    }
+    .hero{
+      color:#fff;
+      background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 56%,#2563eb 100%);
+      border-radius:22px;
+      padding:34px 30px;
+      box-shadow:var(--shadow);
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size:30px;
+      line-height:1.25;
+    }
+    .hero p{margin:0;max-width:920px;color:rgba(255,255,255,.92)}
+    .meta{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+      margin-top:18px;
+    }
+    .meta .item{
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.1);
+      border-radius:16px;
+      padding:14px 16px;
+    }
+    .meta .k{
+      display:block;
+      font-size:12px;
+      opacity:.8;
+      margin-bottom:4px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .meta .v{font-weight:600}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,minmax(0,1fr));
+      gap:16px;
+      margin-top:18px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .span-12{grid-column:span 12}
+    .span-6{grid-column:span 6}
+    h2{
+      margin:0 0 14px;
+      font-size:20px;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      border-radius:12px;
+      overflow:hidden;
+    }
+    th,td{
+      border:1px solid var(--line);
+      padding:10px 12px;
+      text-align:left;
+      vertical-align:top;
+    }
+    th{
+      background:#f8fafc;
+      color:#334155;
+      width:18%;
+    }
+    ul,ol{margin:10px 0 0 22px;padding:0}
+    li{margin:6px 0}
+    .tag{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      margin-right:8px;
+      margin-bottom:8px;
+    }
+    .brand{background:rgba(21,94,239,.12);color:var(--brand)}
+    .green{background:rgba(15,157,88,.12);color:var(--green)}
+    .warn{background:rgba(180,83,9,.12);color:var(--warn)}
+    .danger{background:rgba(180,35,24,.12);color:var(--danger)}
+    .note,.warnbox,.dangerbox{
+      border-radius:12px;
+      padding:14px 16px;
+      margin-top:12px;
+    }
+    .note{
+      border-left:4px solid var(--brand);
+      background:#f8fbff;
+      color:#334155;
+    }
+    .warnbox{
+      border-left:4px solid var(--warn);
+      background:#fffbeb;
+      color:#7c2d12;
+    }
+    .dangerbox{
+      border-left:4px solid var(--danger);
+      background:#fef2f2;
+      color:#7f1d1d;
+    }
+    .footer{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:12px;
+    }
+    code{
+      background:#f1f5f9;
+      padding:2px 5px;
+      border-radius:6px;
+    }
+    @media (max-width: 860px){
+      .meta{grid-template-columns:1fr}
+      .span-6{grid-column:span 12}
+      .hero h1{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>机智云晾衣系统后续操作说明</h1>
+      <p>这份说明是给同学/对方看的。它说明当前项目已经完成了什么、Claude code 做了哪些改动、我后来补了哪些改动、哪些地方还需要现场确认，以及后续应该按什么顺序继续推进。</p>
+      <div class="meta">
+        <div class="item">
+          <span class="k">项目类型</span>
+          <span class="v">STM32F103C8x + 机智云 + 晾衣控制系统</span>
+        </div>
+        <div class="item">
+          <span class="k">当前状态</span>
+          <span class="v">主工程已整理，GitHub 可在线编译与单测</span>
+        </div>
+        <div class="item">
+          <span class="k">交付目标</span>
+          <span class="v">形成可烧录、可联调、可验收的完整工程</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card span-12">
+        <h2>1. 当前已经完成的工作</h2>
+        <span class="tag brand">已完成</span>
+        <span class="tag green">可验证</span>
+        <ul>
+          <li>已经确认主工程目录为 <code>MCU_STM32F103C8x_source</code>，其中包含 STM32 主程序、Gizwits 业务代码和驱动层代码。</li>
+          <li>已经把控制逻辑改为带回差的区间控制，避免温湿度在阈值附近频繁触发电机动作。</li>
+          <li>已经把“有人亮灯、无人灭灯”的红外业务逻辑接入主循环。</li>
+          <li>已经把核心控制逻辑抽成可单独测试的纯 C 模块，并增加了单元测试。</li>
+          <li>已经增加 GitHub Actions 在线编译与单测流程，仓库推送后可以自动检查基础逻辑。</li>
+        </ul>
+      </section>
+
+      <section class="card span-6">
+        <h2>2. Claude code 已做的改动</h2>
+        <span class="tag warn">来源于前一轮修改</span>
+        <table>
+          <tr><th>改动点</th><th>说明</th></tr>
+          <tr><td>温湿度控制</td><td>把原来的单点阈值改成“带回差区间控制”，减少电机抖动。</td></tr>
+          <tr><td>电机状态</td><td>把电机逻辑整理成“伸出 / 收回 / 保持”三个状态。</td></tr>
+          <tr><td>红外控制</td><td>检测到有人时亮灯，没人时熄灯。</td></tr>
+          <tr><td>失败保护</td><td>DHT11 读取失败时不会直接把 0 当成有效温湿度参与控制。</td></tr>
+          <tr><td>PWM 初始化</td><td>补了 TIM3 PWM 的 GPIO 复用和时钟初始化。</td></tr>
+        </table>
+      </section>
+
+      <section class="card span-6">
+        <h2>3. 我后来补充的改动</h2>
+        <span class="tag brand">补充</span>
+        <table>
+          <tr><th>改动点</th><th>说明</th></tr>
+          <tr><td>纯逻辑模块</td><td>增加 <code>Logic/control_logic.c</code> 和 <code>Logic/control_logic.h</code>，把决策逻辑独立出来。</td></tr>
+          <tr><td>单元测试</td><td>增加 <code>tests/control_logic_test.c</code>，验证伸出、收回、保持和数据点映射。</td></tr>
+          <tr><td>CI 在线编译</td><td>增加 <code>.github/workflows/ci.yml</code>，push 后自动编译和跑单测。</td></tr>
+          <tr><td>Keil 工程</td><td>把新逻辑文件加入 <code>MDK-ARM/STM32F103C8x.uvprojx</code>，保证本地工程可见。</td></tr>
+          <tr><td>仓库整理</td><td>把主工程初始化成 Git 仓库并推送到 GitHub，方便回溯和交付。</td></tr>
+        </table>
+      </section>
+
+      <section class="card span-12">
+        <h2>4. 仍然不确定的地方</h2>
+        <span class="tag danger">需要确认</span>
+        <span class="tag warn">上板联调</span>
+        <div class="dangerbox">
+          下面这些内容不能只靠代码判断，必须上板后确认。它们不代表代码有错，而是代表“真实硬件条件”还没验证。
+        </div>
+        <ul>
+          <li><strong>红外传感器极性</strong>：当前按“低电平有人”处理，但不同模块可能相反。</li>
+          <li><strong>电机方向</strong>：当前默认“正转 = 伸出，反转 = 收回”，实际安装方向可能要换。</li>
+          <li><strong>DHT11 稳定性</strong>：DHT11 对接线、电源和上拉比较敏感，需要实物验证。</li>
+          <li><strong>机智云 App 显示</strong>：当前电机数据点更像状态值，不一定适合继续叫“速度”，要看后续是否需要改云端面板名称。</li>
+          <li><strong>CubeMX 路径</strong>：`.ioc` 文件里有库路径配置，若以后重新生成代码，可能要改成新电脑的本地路径。</li>
+        </ul>
+      </section>
+
+      <section class="card span-12">
+        <h2>5. 后续具体怎么做</h2>
+        <span class="tag green">按顺序执行</span>
+        <ol>
+          <li><strong>先确认云端配置</strong><br/>检查机智云后台的 Product Key、数据点名称、读写属性和 App 面板是否与当前工程一致。</li>
+          <li><strong>再确认硬件接线</strong><br/>重点确认红外、DHT11、RGB 灯、TIM3 电机 PWM 的引脚是否和工程一致。</li>
+          <li><strong>检查 GitHub 在线验证</strong><br/>确认 workflow 是否能自动编译并通过单测，证明核心逻辑没有回归。</li>
+          <li><strong>准备本地编译环境</strong><br/>在 Keil 中打开 <code>MDK-ARM/STM32F103C8x.uvprojx</code>，确认新增逻辑文件已经在工程里。</li>
+          <li><strong>编译生成固件</strong><br/>输出 <code>.hex</code> 或 <code>.bin</code>，确认没有新增编译错误。</li>
+          <li><strong>烧录到 STM32 板子</strong><br/>用 ST-Link 或 J-Link 烧录，先看串口日志是否正常打印。</li>
+          <li><strong>先做单项功能测试</strong><br/>分别测试：有人亮灯、温度高伸出、温度低收回、湿度低伸出、湿度高收回。</li>
+          <li><strong>再做临界值测试</strong><br/>重点测 20~22℃、45~50% 附近，确认不会频繁抖动。</li>
+          <li><strong>最后做云端联调</strong><br/>确认机智云 App 上的状态与设备动作一致。</li>
+        </ol>
+      </section>
+
+      <section class="card span-6">
+        <h2>6. 验收标准</h2>
+        <span class="tag green">建议验收项</span>
+        <ul>
+          <li>红外检测到人时，灯亮；无人时灯灭。</li>
+          <li>温度达到上阈值时，晾衣机构伸出。</li>
+          <li>温度降到下阈值时，晾衣机构收回。</li>
+          <li>湿度达到伸出条件时，晾衣机构伸出。</li>
+          <li>湿度升到收回条件时，晾衣机构收回。</li>
+          <li>温湿度在中间区间时，电机不来回抖动。</li>
+          <li>DHT11 读取失败时，不会误触发电机伸出。</li>
+          <li>GitHub Actions 能自动通过单测。</li>
+        </ul>
+      </section>
+
+      <section class="card span-6">
+        <h2>7. 发给对方时怎么说</h2>
+        <span class="tag brand">交付口径</span>
+        <div class="warnbox">
+          当前已经完成主逻辑整理、驱动调用接入、在线编译与单测。  
+          由于没有实物板子，红外极性、电机方向和 DHT11 稳定性还需要上板确认，但代码结构和工程流程已经可交付。
+        </div>
+        <p>
+          你可以直接告诉对方：<strong>主工程是可编译的，驱动调用已经接上，GitHub 上也能自动做基础检查；后续只差硬件联调和参数确认。</strong>
+        </p>
+      </section>
+
+      <section class="card span-12">
+        <h2>8. 文件位置</h2>
+        <span class="tag brand">方便查找</span>
+        <ul>
+          <li><code>README.md</code>：给对方看的简版说明。</li>
+          <li><code>后续操作说明_机智云晾衣系统.html</code>：可直接浏览的交付说明页。</li>
+          <li><code>Gizwits/gizwits_product.c</code>：主控制逻辑。</li>
+          <li><code>Logic/control_logic.c</code>：纯逻辑模块。</li>
+          <li><code>tests/control_logic_test.c</code>：单元测试。</li>
+          <li><code>.github/workflows/ci.yml</code>：在线编译与单测流程。</li>
+          <li><code>MDK-ARM/STM32F103C8x.uvprojx</code>：Keil 工程文件。</li>
+        </ul>
+        <div class="footer">说明：这份文档尽量用对方能直接理解的语言来写，重点是“现在做到了什么、还差什么、下一步怎么做”。</div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
