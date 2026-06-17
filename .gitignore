@@ -1,0 +1,17 @@
+build/
+*.axf
+*.elf
+*.o
+*.obj
+*.lst
+*.map
+*.d
+*.dep
+*.crf
+*.lnp
+*.sct
+*.htm
+*.bin
+*.hex
+*.uvguix.*
+*.bak

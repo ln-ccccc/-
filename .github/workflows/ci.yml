@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unit test
+        run: |
+          mkdir -p build
+          gcc -std=c11 -Wall -Wextra -Werror -I. tests/control_logic_test.c Logic/control_logic.c -o build/control_logic_test
+
+      - name: Run unit test
+        run: ./build/control_logic_test
